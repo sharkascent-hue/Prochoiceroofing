@@ -136,6 +136,34 @@
     const say = (t, ok) => { if (!msg) return; msg.textContent = t; msg.className = 'fmsg ' + (ok ? 'ok' : 'err'); };
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      // Name and phone are a must: block blanks, spaces only and made-up numbers before anything is sent.
+      const nameEl = form.elements.name, phoneEl = form.elements.phone, ferr = $('.ferr', form);
+      let fullPhone = '';
+      if (nameEl && phoneEl) {
+        [nameEl, phoneEl].forEach(el => { el.classList.remove('bad'); el.closest('label').classList.remove('bad'); });
+        const nm = nameEl.value.trim().replace(/\s+/g, ' ');
+        // Irish numbers: +353 is fixed, so we want the 9 digits after it (85 123 4567).
+        // Also accept 085 123 4567 or +353 85 123 4567, and 8-digit Dublin landlines (1 234 5678).
+        let digits = phoneEl.value.replace(/\D/g, '');
+        if (digits.indexOf('00353') === 0) digits = digits.slice(5);
+        else if (digits.indexOf('353') === 0 && digits.length > 10) digits = digits.slice(3);
+        if (digits.charAt(0) === '0') digits = digits.slice(1);
+        const okPhone = (digits.length === 9 || (digits.length === 8 && digits.charAt(0) === '1')) && !/^(\d)\1+$/.test(digits);
+        const problem = !/[A-Za-z\u00C0-\u024F]{2,}/.test(nm) ? [nameEl, 'Please enter your name.']
+          : !okPhone ? [phoneEl, 'Please enter your 9-digit number after +353, e.g. 85 123 4567.']
+          : null;
+        if (problem) {
+          problem[0].classList.add('bad'); problem[0].closest('label').classList.add('bad');
+          if (ferr) { ferr.textContent = problem[1]; ferr.hidden = false; }
+          problem[0].focus();
+          return;
+        }
+        if (ferr) ferr.hidden = true;
+        nameEl.value = nm;
+        const nice = digits.length === 9 ? digits.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3') : digits.replace(/^(\d)(\d{3})(\d{4})$/, '$1 $2 $3');
+        phoneEl.value = nice;
+        fullPhone = '+353 ' + nice;
+      }
       let bad = null;
       $$('[required]', form).forEach(f => {
         const ok = f.value.trim() && f.checkValidity();
@@ -145,6 +173,7 @@
       if (bad) { say('Please fill in the highlighted fields.'); bad.focus(); return; }
       if ($('.hp', form) && $('.hp', form).value) return;
       const data = Object.fromEntries(new FormData(form).entries()); delete data.botcheck;
+      if (fullPhone) data.phone = fullPhone;
       const subject = 'Website enquiry: ' + [data.service || 'Roofing quote', data.area, data.name || data.phone].filter(Boolean).join(' – ');
       const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v).join('\n');
       const btn = $('button[type=submit]', form); const label = btn.innerHTML;
@@ -163,7 +192,7 @@
         say('Your email app should now open with your details filled in. Just press send. Or call us on ' + CONFIG.phone + '.', true);
       }
     });
-    $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => f.closest('label') && f.closest('label').classList.remove('bad')));
+    $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => { f.classList.remove('bad'); if (f.closest('label')) f.closest('label').classList.remove('bad'); if ((f.name === 'name' || f.name === 'phone') && $('.ferr', form)) $('.ferr', form).hidden = true; }));
   });
 
   /* before / after sliders: drag anywhere on the photo (mouse or finger) */

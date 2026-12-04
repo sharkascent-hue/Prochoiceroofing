@@ -216,7 +216,7 @@ def head(p, title, desc, path, kw=''):
 <link rel="icon" href="{p}img/icon-192.png"><link rel="apple-touch-icon" href="{p}img/icon-192.png">
 <link rel="preload" href="{p}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{p}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="{p}assets/style.css?v=16">
+<link rel="stylesheet" href="{p}assets/style.css?v=17">
 <!-- CHEQ / ClickCease click-fraud protection for paid ads -->
 <script async src="https://ob.brilliantchap.com/i/c7f624dbaf6b15fe9604167292cc8590.js" class="ct_clicktrue"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
@@ -265,16 +265,16 @@ def select(name='service'):
 
 def form(p, kind='quote', title='Request a free quote', sub='Free, no-obligation written quotation. We aim to respond to every enquiry within 24 hours.'):
     if kind == 'callback':
-        fields = f'''<label class="f"><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        fields = f'''<label class="f"><span>Phone *</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
 <label class="f"><span>Eircode or area (optional)</span><input name="area" autocomplete="postal-code" placeholder="e.g. D15 RY6R or Lucan"></label>
-<label class="f full"><span>Name (optional)</span><input name="name" autocomplete="name"></label>'''
+<label class="f full"><span>Name *</span><input name="name" autocomplete="name" required></label>'''
         btn = 'Request a callback'
     else:
         email = '<label class="f"><span>Email (optional)</span><input name="email" type="email" autocomplete="email"></label>' if kind == 'full' else ''
         svc_cls = 'f' if kind == 'full' else 'f full'
-        fields = f'''<label class="f"><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        fields = f'''<label class="f"><span>Phone *</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
 <label class="f"><span>Eircode or area (optional)</span><input name="area" autocomplete="postal-code" placeholder="e.g. D15 RY6R or Lucan"></label>
-<label class="f{'' if kind == 'full' else ' full'}"><span>Name (optional)</span><input name="name" autocomplete="name"></label>
+<label class="f{'' if kind == 'full' else ' full'}"><span>Name *</span><input name="name" autocomplete="name" required></label>
 {email}<label class="f full"><span>Service (optional)</span>{select()}</label>
 <label class="f full"><span>Message (optional)</span><textarea name="message" placeholder="Tell us about the problem or project"></textarea></label>'''
         btn = 'Get a quote'
@@ -283,6 +283,7 @@ def form(p, kind='quote', title='Request a free quote', sub='Free, no-obligation
 <div class="fmsg" role="status"></div>
 <div class="fgrid">{fields}</div>
 <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="ferr" role="alert" hidden></p>
 <button class="btn btn-blue" type="submit">{btn} {I['arrow']}</button>
 <p class="fnote">Your details are kept private. See our <a href="{p}privacy-policy/">privacy policy</a>.</p>
 </form>'''
@@ -327,7 +328,7 @@ def footer(p):
 def scripts(p):
     # GSAP, ScrollTrigger and Lenis only drive desktop effects, so phones never download them
     return f'''<script>(function(){{var L=[];if(matchMedia('(pointer:fine) and (min-width:1021px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L=['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js','https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'];
-L.push('{p}assets/site.js?v=16');L.forEach(function(u){{var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)}})}})()</script>'''
+L.push('{p}assets/site.js?v=17');L.forEach(function(u){{var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)}})}})()</script>'''
 
 def page(path, active, title, desc, body, intro=False, kw='', ld=''):
     p = '../' * path.count('/')
@@ -396,15 +397,16 @@ def responsive(html):
 # ---------- sections ----------
 WAURL = 'https://wa.me/353874385708'
 def hero_form(p, src, svc=''):
-    """Open quote form right under the headline (white card, like vantageroofing.ie): only the phone is required."""
+    """Open quote form right under the headline (white card, like vantageroofing.ie): name and phone are required."""
     opts = ''.join(f'<option{" selected" if o == svc else ""}>{o}</option>' for o in SERVICE_OPTS)
     return f"""<form class="hform" data-form data-name="Hero form: {src}" novalidate>
 <div class="fmsg" role="status"></div>
 <div class="hf-grid">
-<label class="f"><span class="sr">Your name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
-<label class="f"><span class="sr">Phone number (required)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Phone number"></label>
+<label class="f fnm"><span class="sr">Your name (required)</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+<label class="f fph"><span class="sr">Phone number (required)</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
 <label class="f"><span class="sr">Your area</span><input name="area" placeholder="Your area"></label>
 <label class="f"><span class="sr">Service (optional)</span><select name="service"><option value="">Service (optional)</option>{opts}</select></label>
+<p class="ferr" role="alert" hidden></p>
 <button class="btn btn-blue" type="submit">Get my free quote {I['arrow']}</button>
 </div>
 <input type="hidden" name="page" value="{src}">

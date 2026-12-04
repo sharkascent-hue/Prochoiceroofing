@@ -300,6 +300,12 @@ form .btn{width:100%;margin-top:6px}
 .fmsg{display:none;padding:14px 16px;border-radius:12px;font-size:.9rem;font-weight:600;margin-bottom:14px}
 .fmsg.ok{display:block;background:#e6f7ee;color:#11683c}
 .fmsg.err{display:block;background:#fdecec;color:#a3262c}
+/* phone: fixed +353 box joined to the left of the input */
+label.f .ptel{display:flex;align-items:stretch;margin:0;font-size:inherit;font-weight:inherit;letter-spacing:normal}
+label.f .ptel .ccode{display:flex;align-items:center;flex:none;margin:0;padding:0 13px;border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:#e4edf6;color:var(--ink);font-size:.95rem;font-weight:700;letter-spacing:normal;white-space:nowrap}
+label.f .ptel input{flex:1 1 auto;min-width:0;border-radius:0 12px 12px 0}
+label.f.bad .ptel .ccode{border-color:#e0464e}
+.ferr{margin:0 0 12px;color:#a3262c;font-size:.9rem;font-weight:600}
 .hp{position:absolute;left:-9999px}
 
 /* quote drawer */
@@ -662,6 +668,10 @@ a.rhead,a.gbadge{transition:background .25s,border-color .25s}a.rhead:hover,a.gb
 .hf-note{margin:9px 0 2px;text-align:center;font-size:.76rem;color:var(--muted);max-width:none}
 .hf-note a{color:var(--blue-dark);text-decoration:underline}
 .hform .fmsg{margin-bottom:9px}
+.hform label.f .ptel .ccode{padding:0 11px;border-radius:10px 0 0 10px}
+.hform label.f .ptel input{border-radius:0 10px 10px 0}
+.hform .ferr{grid-column:1/-1;margin:0}
+@media (max-width:480px){.hform .fnm,.hform .fph{grid-column:1/-1}}
 .hero .waoffer,.phero .waoffer{margin:0 0 16px}
 .phero .hform{margin-top:6px}
 /* desktop: a "Recent work" photo of their own job beside the hero */
