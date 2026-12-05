@@ -164,6 +164,19 @@
         phoneEl.value = nice;
         fullPhone = '+353 ' + nice;
       }
+      // Email is optional: blank is fine, but if given it must look like a real address.
+      const emailEl = form.elements.email;
+      if (emailEl) {
+        const em = emailEl.value.trim();
+        emailEl.classList.remove('bad'); emailEl.closest('label').classList.remove('bad');
+        if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+          emailEl.classList.add('bad'); emailEl.closest('label').classList.add('bad');
+          if (ferr) { ferr.textContent = 'Please check your email address, or leave it blank.'; ferr.hidden = false; }
+          emailEl.focus();
+          return;
+        }
+        emailEl.value = em;
+      }
       let bad = null;
       $$('[required]', form).forEach(f => {
         const ok = f.value.trim() && f.checkValidity();
@@ -192,7 +205,7 @@
         say('Your email app should now open with your details filled in. Just press send. Or call us on ' + CONFIG.phone + '.', true);
       }
     });
-    $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => { f.classList.remove('bad'); if (f.closest('label')) f.closest('label').classList.remove('bad'); if ((f.name === 'name' || f.name === 'phone') && $('.ferr', form)) $('.ferr', form).hidden = true; }));
+    $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => { f.classList.remove('bad'); if (f.closest('label')) f.closest('label').classList.remove('bad'); if ((f.name === 'name' || f.name === 'phone' || f.name === 'email') && $('.ferr', form)) $('.ferr', form).hidden = true; }));
   });
 
   /* before / after sliders: drag anywhere on the photo (mouse or finger) */

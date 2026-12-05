@@ -216,7 +216,7 @@ def head(p, title, desc, path, kw=''):
 <link rel="icon" href="{p}img/icon-192.png"><link rel="apple-touch-icon" href="{p}img/icon-192.png">
 <link rel="preload" href="{p}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{p}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="{p}assets/style.css?v=17">
+<link rel="stylesheet" href="{p}assets/style.css?v=18">
 <!-- CHEQ / ClickCease click-fraud protection for paid ads -->
 <script async src="https://ob.brilliantchap.com/i/c7f624dbaf6b15fe9604167292cc8590.js" class="ct_clicktrue"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
@@ -267,10 +267,11 @@ def form(p, kind='quote', title='Request a free quote', sub='Free, no-obligation
     if kind == 'callback':
         fields = f'''<label class="f"><span>Phone *</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
 <label class="f"><span>Eircode or area (optional)</span><input name="area" autocomplete="postal-code" placeholder="e.g. D15 RY6R or Lucan"></label>
-<label class="f full"><span>Name *</span><input name="name" autocomplete="name" required></label>'''
+<label class="f full"><span>Name *</span><input name="name" autocomplete="name" required></label>
+<label class="f full"><span>Email (optional)</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"></label>'''
         btn = 'Request a callback'
     else:
-        email = '<label class="f"><span>Email (optional)</span><input name="email" type="email" autocomplete="email"></label>' if kind == 'full' else ''
+        email = '<label class="f"><span>Email (optional)</span><input name="email" type="email" autocomplete="email"></label>' if kind == 'full' else '<label class="f full"><span>Email (optional)</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"></label>'
         svc_cls = 'f' if kind == 'full' else 'f full'
         fields = f'''<label class="f"><span>Phone *</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
 <label class="f"><span>Eircode or area (optional)</span><input name="area" autocomplete="postal-code" placeholder="e.g. D15 RY6R or Lucan"></label>
@@ -328,7 +329,7 @@ def footer(p):
 def scripts(p):
     # GSAP, ScrollTrigger and Lenis only drive desktop effects, so phones never download them
     return f'''<script>(function(){{var L=[];if(matchMedia('(pointer:fine) and (min-width:1021px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L=['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js','https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'];
-L.push('{p}assets/site.js?v=17');L.forEach(function(u){{var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)}})}})()</script>'''
+L.push('{p}assets/site.js?v=18');L.forEach(function(u){{var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)}})}})()</script>'''
 
 def page(path, active, title, desc, body, intro=False, kw='', ld=''):
     p = '../' * path.count('/')
@@ -404,6 +405,7 @@ def hero_form(p, src, svc=''):
 <div class="hf-grid">
 <label class="f fnm"><span class="sr">Your name (required)</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
 <label class="f fph"><span class="sr">Phone number (required)</span><span class="ptel"><span class="ccode" aria-hidden="true">+353</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353"></span></label>
+<label class="f fem"><span class="sr">Email (optional)</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="Email (optional)" aria-label="Email (optional)"></label>
 <label class="f"><span class="sr">Your area</span><input name="area" placeholder="Your area"></label>
 <label class="f"><span class="sr">Service (optional)</span><select name="service"><option value="">Service (optional)</option>{opts}</select></label>
 <p class="ferr" role="alert" hidden></p>
