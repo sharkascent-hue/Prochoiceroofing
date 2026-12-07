@@ -8,6 +8,7 @@ SITE = 'https://prochoiceroofer.ie'
 GA_ID = 'G-6RHPPKLRVB'  # Google Analytics measurement ID
 GREVIEWS = 'https://share.google/2w6pQN1ZPab6vp59k'  # Google Business profile (reviews)
 PHONE, TEL, EMAIL = '087 438 5708', 'tel:+353874385708', 'prochoiceroofers@gmail.com'
+FB = 'https://www.facebook.com/profile.php?id=61596207241788'
 
 # ---------- icons ----------
 def svg(body, cls=''):
@@ -225,7 +226,7 @@ gtag('consent','default',{{ad_storage:ok,ad_user_data:ok,ad_personalization:ok,a
 gtag('set','ads_data_redaction',ok!=='granted');gtag('set','url_passthrough',true);gtag('js',new Date());gtag('config','{GA_ID}');</script>
 <script>(function(){{var d=0;function go(){{if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}}
 ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){{addEventListener(e,go,{{once:true,passive:true}})}});addEventListener('load',function(){{setTimeout(go,2500)}})}})()</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RoofingContractor","name":"Pro Choice Roofing","url":"{SITE}/","telephone":"+353874385708","email":"{EMAIL}","image":"{SITE}/img/after-2.jpg","logo":"{SITE}/img/logo.png","address":{{"@type":"PostalAddress","streetAddress":"20 Mount Eustace Crescent","addressLocality":"Dublin 15","postalCode":"D15 RY6R","addressCountry":"IE"}},"openingHours":"Mo-Su 00:00-23:59","priceRange":"€€","geo":{{"@type":"GeoCoordinates","latitude":53.4185,"longitude":-6.3920}},"areaServed":[{AREA_LD}],"knowsAbout":["Roof repairs","New roof installation","Flat roofing","Chimney repairs","Emergency roof repairs","Guttering, fascia and soffits","Roof cleaning"],"aggregateRating":{{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"40","bestRating":"5"}}}}</script>'''
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RoofingContractor","name":"Pro Choice Roofing","url":"{SITE}/","telephone":"+353874385708","email":"{EMAIL}","image":"{SITE}/img/after-2.jpg","logo":"{SITE}/img/logo.png","address":{{"@type":"PostalAddress","streetAddress":"20 Mount Eustace Crescent","addressLocality":"Dublin 15","postalCode":"D15 RY6R","addressCountry":"IE"}},"openingHours":"Mo-Su 00:00-23:59","priceRange":"€€","geo":{{"@type":"GeoCoordinates","latitude":53.4185,"longitude":-6.3920}},"areaServed":[{AREA_LD}],"knowsAbout":["Roof repairs","New roof installation","Flat roofing","Chimney repairs","Emergency roof repairs","Guttering, fascia and soffits","Roof cleaning"],"aggregateRating":{{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"40","bestRating":"5"}},"sameAs":["{FB}"]}}</script>'''
 
 def header(p, active):
     def on(k): return ' class="on" aria-current="page"' if k == active else ''
@@ -316,6 +317,7 @@ def footer(p):
 <li>{I['pin']}<span>20 Mount Eustace Crescent<br>Dublin 15, D15 RY6R, Ireland</span></li>
 <li>{I['phone']}<a href="{TEL}" data-cfg="phone">{PHONE}</a></li>
 <li>{I['mail']}<a href="mailto:{EMAIL}" data-cfg="email">{EMAIL}</a></li>
+<li>{I['fb']}<a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a></li>
 <li>{I['clock']}<span>Open 24/7 for emergencies</span></li></ul></div>
 </div>
 <div class="base"><span>Copyright © <span data-cfg="year">2026</span> Pro Choice Roofing, All rights reserved.</span>
@@ -698,6 +700,7 @@ def contact_page(p):
 <li><a href="{TEL}">{I['phone']}<span><small>Call us · 24/7</small><b data-cfg="phone">{PHONE}</b></span></a></li>
 <li><a href="https://wa.me/353874385708" data-href="whatsapp" target="_blank" rel="noopener">{WA}<span><small>WhatsApp</small><b>Send us a photo</b></span></a></li>
 <li><a href="mailto:{EMAIL}">{I['mail']}<span><small>Email</small><b data-cfg="email">{EMAIL}</b></span></a></li>
+<li><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{I['fb']}<span><small>Facebook</small><b>Follow us on Facebook</b></span></a></li>
 <li><span class="nolink">{I['pin']}<span><small>Address</small><b>20 Mount Eustace Crescent, Dublin 15, D15 RY6R</b></span></span></li>
 </ul>
 </div></section>
